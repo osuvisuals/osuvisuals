@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OsuVisuals — визуалы для Minecraft 1.21.11</title>
+<meta name="description" content="OsuVisuals — визуалы для Minecraft 1.21.11 на Fabric. Своё меню, косметика, HUD. Скачать jar.">
+<meta name="theme-color" content="#0a0d12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OsuVisuals — визуалы для Minecraft 1.21.11">
+<meta property="og:description" content="Своё меню, объёмная косметика, HUD. Fabric 1.21.11.">
+<meta property="og:image" content="bg.png">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+  :root{
+    --bg:#080a0e;
+    --panel:#0e1219;
+    --line:rgba(255,255,255,.08);
+    --line2:rgba(255,255,255,.14);
+    --text:#e8ecf3;
+    --muted:#8b94a5;
+    --accent:#7fd9e8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"Inter","Segoe UI",system-ui,sans-serif;
+    font-size:15px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  /* шапка */
+  header{border-bottom:1px solid var(--line);background:rgba(8,10,14,.86);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:.2px}
+  .logo img{width:26px;height:26px;border-radius:7px}
+  .head nav{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  .head nav a:hover{color:var(--text)}
+  .head .right{display:flex;align-items:center;gap:8px}
+  .ver{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+  .dl{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 16px;border-radius:8px;
+      background:var(--text);color:#0a0d12;font-weight:600;font-size:13.5px;transition:opacity .15s}
+  .dl:hover{opacity:.88}
+  .dl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* первый экран */
+  .top{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+  .top-bg{position:absolute;inset:0;background:url(bg.png) center 40%/cover no-repeat;opacity:.50;filter:grayscale(.15) contrast(1.05)}
+  .top-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,14,.55),rgba(8,10,14,.75) 60%,var(--bg))}
+  .top-in{position:relative;padding:104px 0 96px;max-width:620px}
+  .tag{display:inline-block;font-size:12.5px;color:var(--accent);letter-spacing:.4px;margin-bottom:16px}
+  h1{font-size:44px;line-height:1.1;letter-spacing:-1px;margin:0 0 18px;font-weight:650}
+  .top p{color:#b7c0cf;margin:0 0 28px;font-size:16px;max-width:520px}
+  .top-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .row{display:flex;gap:28px;margin-top:34px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+  .row b{color:var(--text);font-weight:600}
+
+  /* секции */
+  section{padding:74px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 28px}
+  h3{font-size:16px;margin:0 0 8px;font-weight:600}
+  p.lead{color:var(--muted);margin:0 0 30px;max-width:640px;font-size:15px}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .cell{background:var(--panel);padding:22px}
+  .cell p{margin:0;color:var(--muted);font-size:14px}
+
+  /* установка */
+  .install{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+  .step .n{font-size:12px;color:var(--accent);letter-spacing:1px;margin-bottom:8px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+
+  .dlbox{
+    margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;flex-wrap:wrap;
+  }
+  .dlbox .f{display:flex;flex-direction:column;gap:4px}
+  .dlbox .fn{font-weight:600;font-size:15px}
+  .dlbox .fs{color:var(--muted);font-size:12.5px;font-family:ui-monospace,Consolas,monospace}
+
+  /* скриншоты */
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);aspect-ratio:16/9}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* лицензия */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .two .step h3{font-size:15px}
+  .lic{margin-top:18px;font-size:13.5px;color:var(--muted)}
+  .lic a{color:var(--accent);border-bottom:1px solid rgba(127,217,232,.35)}
+
+  footer{padding:30px 0 46px;color:var(--muted);font-size:13px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .foot nav{display:flex;gap:20px}
+  .foot nav a:hover{color:var(--text)}
+  .legal{margin-top:14px;color:#5d6675;font-size:12px;max-width:760px}
+
+  @media (max-width:880px){
+    .head nav{display:none}
+    .cols,.shots{grid-template-columns:1fr}
+    .install,.two{grid-template-columns:1fr}
+    h1{font-size:34px}
+    .top-in{padding:72px 0 64px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top"><img src="icon.png" alt="">OsuVisuals</a>
+    <nav>
+      <a href="#about">О моде</a>
+      <a href="#install">Установка</a>
+      <a href="#shots">Скриншоты</a>
+      <a href="#license">Лицензия</a>
+    </nav>
+    <div class="right">
+      <span class="ver">1.21.11 · Fabric</span>
+      <a class="dl" href="osuvisuals-0.6.65.jar" download>
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        Скачать
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="top" id="top">
+  <div class="top-bg"></div>
+  <div class="wrap top-in">
+    <div class="tag">Minecraft 1.21.11 · Fabric</div>
+    <h1>Визуалы, которые не мешают играть</h1>
+    <p>Своё меню вместо ванильного, объёмная косметика, HUD и настройки клиента. Один jar, без ключей и подписок.</p>
+    <div class="top-actions">
+      <a class="dl" href="osuvisuals-0.6.65.jar" download>
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        Скачать 0.6.65
+      </a>
+      <a href="https://discord.gg/FM9qHxD9PD" target="_blank" rel="noopener" style="font-size:14px;color:#b7c0cf">Discord</a>
+      <a href="https://t.me/osuvisuals" target="_blank" rel="noopener" style="font-size:14px;color:#b7c0cf">Telegram</a>
+    </div>
+    <div class="row">
+      <div><b>4.8 МБ</b> · размер</div>
+      <div><b>Fabric API</b> · требуется</div>
+      <div><b>Бесплатно</b> · навсегда</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>О моде</h2>
+    <p class="lead">Клиентский мод на Fabric. Ставится в папку mods рядом с Fabric API, ничего не меняет в ванильных механиках и не требует шейдерпаков.</p>
+    <div class="cols">
+      <div class="cell">
+        <h3>Своё меню</h3>
+        <p>Главный экран с картинкой и кнопками слева. Обратно к ванильному меню — одна кнопка, возврат — тоже.</p>
+      </div>
+      <div class="cell">
+        <h3>Косметика</h3>
+        <p>ChinaHat, крылья, гало, рога, аура, ромб над друзьями. Объёмные, с освещением, рисуются в мире.</p>
+      </div>
+      <div class="cell">
+        <h3>HUD</h3>
+        <p>Никнеймы, броня, кулдауны, таймеры, уведомления. Всё двигается мышью прямо в игре.</p>
+      </div>
+      <div class="cell">
+        <h3>Оформление</h3>
+        <p>Единая тёмная тема и шрифты во всех экранах — от настроек до списка серверов.</p>
+      </div>
+      <div class="cell">
+        <h3>Производительность</h3>
+        <p>Эффекты рисуются одним батчем. Выключенная функция снимается целиком, следов не остаётся.</p>
+      </div>
+      <div class="cell">
+        <h3>Без читов</h3>
+        <p>Только графика и интерфейс. Никакой автоматизации, аимбота и прочего, за что банят.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Установка</h2>
+    <div class="install">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Fabric Loader</h3>
+        <p>Установи Fabric на версию <b>1.21.11</b> через официальный установщик и запусти игру один раз.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Fabric API</h3>
+        <p>Скачай Fabric API той же версии игры и положи jar в папку <code>.minecraft/mods</code>.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>OsuVisuals</h3>
+        <p>Скачай файл ниже и положи в ту же папку <code>mods</code>. Распаковывать не нужно.</p>
+      </div>
+      <div class="step">
+        <div class="n">04</div>
+        <h3>Запуск</h3>
+        <p>Выбери профиль Fabric в лаунчере. Меню клиента открывается правой Shift.</p>
+      </div>
+    </div>
+
+    <div class="dlbox">
+      <div class="f">
+        <span class="fn">osuvisuals-0.6.65.jar</span>
+        <span class="fs">sha256 8e0ec97f…fdec28 · 4.8 МБ</span>
+      </div>
+      <a class="dl" href="osuvisuals-0.6.65.jar" download>
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+        Скачать jar
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2>Скриншоты</h2>
+    <div class="shots">
+      <div class="shot"><img src="bg.png" alt="Меню"></div>
+      <div class="shot"><img src="bg.png" alt="Косметика"></div>
+      <div class="shot"><img src="bg.png" alt="HUD"></div>
+    </div>
+  </div>
+</section>
+
+<section id="license">
+  <div class="wrap">
+    <h2>Лицензия</h2>
+    <div class="two">
+      <div class="step">
+        <h3>Можно</h3>
+        <p>Играть, стримить, записывать видео, делать личные резервные копии.</p>
+      </div>
+      <div class="step">
+        <h3>Нельзя</h3>
+        <p>Брать код, шейдеры и графику в свои проекты, перезаливать jar, продавать мод, выдавать его за свой.</p>
+      </div>
+    </div>
+    <div class="lic">Полный текст — <a href="LICENSE.txt">LICENSE.txt</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>© 2026 OsuVisuals · xzyiz</div>
+      <nav>
+        <a href="https://discord.gg/FM9qHxD9PD" target="_blank" rel="noopener">Discord</a>
+        <a href="https://t.me/osuvisuals" target="_blank" rel="noopener">Telegram</a>
+        <a href="LICENSE.txt">Лицензия</a>
+      </nav>
+    </div>
+    <div class="legal">Not an official Minecraft product. Not approved by or associated with Mojang.</div>
+  </div>
+</footer>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67d881b7cc70bbd',t:'MTc5NjkxOTE1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67d881b7cc70bbd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
