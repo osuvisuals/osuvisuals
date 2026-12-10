@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OsuVisuals — визуалы для Minecraft 1.21.11</title>
+<title>OsuVisuals — скоро</title>
 <meta name="description" content="OsuVisuals — визуалы для Minecraft 1.21.11 на Fabric. Своё меню, косметика, HUD. Скачать jar.">
 <meta name="theme-color" content="#0a0d12">
 <meta property="og:type" content="website">
@@ -45,6 +45,15 @@
   .dl{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 16px;border-radius:8px;
       background:var(--text);color:#0a0d12;font-weight:600;font-size:13.5px;transition:opacity .15s}
   .dl:hover{opacity:.88}
+  .dl.off{
+    background:transparent;color:var(--muted);border:1px solid var(--line2);
+    cursor:not-allowed;pointer-events:none;font-weight:500;
+  }
+  .soon{
+    display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:8px;
+    font-size:12.5px;color:var(--accent);background:rgba(127,217,232,.08);
+    border:1px solid rgba(127,217,232,.28);white-space:nowrap;
+  }
   .dl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
   /* первый экран */
@@ -147,10 +156,10 @@
     </nav>
     <div class="right">
       <span class="ver">1.21.11 · Fabric</span>
-      <a class="dl" href="osuvisuals.jar" download>
+      <span class="dl off" aria-disabled="true">
         <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
         Скачать
-      </a>
+      </span>
     </div>
   </div>
 </header>
@@ -162,10 +171,11 @@
     <h1>Визуалы, которые не мешают играть</h1>
     <p>Своё меню вместо ванильного, объёмная косметика, HUD и настройки клиента. Один jar, без ключей и подписок.</p>
     <div class="top-actions">
-      <a class="dl" href="osuvisuals.jar" download>
+      <span class="dl off" aria-disabled="true">
         <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
         Скачать
-      </a>
+      </span>
+      <span class="soon">Скоро появится</span>
       <a href="https://discord.gg/FM9qHxD9PD" target="_blank" rel="noopener" style="font-size:14px;color:#b7c0cf">Discord</a>
       <a href="https://t.me/osuvisuals" target="_blank" rel="noopener" style="font-size:14px;color:#b7c0cf">Telegram</a>
     </div>
@@ -173,6 +183,7 @@
       <div><b>4.8 МБ</b> · размер</div>
       <div><b>Fabric API</b> · требуется</div>
       <div><b>Бесплатно</b> · навсегда</div>
+      <div><b>Скоро</b> · релиз</div>
     </div>
   </div>
 </div>
@@ -227,7 +238,7 @@
       <div class="step">
         <div class="n">03</div>
         <h3>OsuVisuals</h3>
-        <p>Скачай файл ниже и положи в ту же папку <code>mods</code>. Распаковывать не нужно.</p>
+        <p>Как только сборка выйдет, файл появится на этой странице. Обновление будет в Discord.</p>
       </div>
       <div class="step">
         <div class="n">04</div>
@@ -239,12 +250,12 @@
     <div class="dlbox">
       <div class="f">
         <span class="fn">osuvisuals.jar · Minecraft 1.21.11 · Fabric</span>
-        <span class="fs">4.8 МБ · sha256 8e0ec97f…fdec28 · <a href="https://github.com/osuvisuals/osuvisuals/releases/latest" style="color:var(--accent);border-bottom:1px solid rgba(127,217,232,.35)">все версии в Releases</a></span>
+        <span class="fs">4.8 МБ · сборка готовится к публикации</span>
       </div>
-      <a class="dl" href="osuvisuals.jar" download>
+      <span class="dl off" aria-disabled="true">
         <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
         Скачать jar
-      </a>
+      </span>
     </div>
   </div>
 </section>
@@ -354,6 +365,6 @@
 })();
 </script>
 
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67dde2f7ebe651d',t:'MTc5NjkyMjY3Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67dde2f7ebe651d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67deefe9d0ec400',t:'MTc5NjkyMzM2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67deefe9d0ec400',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
