@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OsuVisuals — клиентский мод для Minecraft</title>
-<meta name="description" content="OsuVisuals — клиентский мод для Minecraft с косметикой, HUD и собственным интерфейсом.">
+<title>OsuVisuals — клиентский мод для Minecraft 1.21.11</title>
+<meta name="description" content="OsuVisuals — клиентский мод для Minecraft 1.21.11 с косметикой, HUD и собственным интерфейсом.">
 <meta name="theme-color" content="#101319">
 <meta property="og:type" content="website">
-<meta property="og:title" content="OsuVisuals">
+<meta property="og:title" content="OsuVisuals — Minecraft 1.21.11">
 <meta property="og:description" content="Косметика, HUD и интерфейс для Minecraft.">
 <meta property="og:image" content="bg.png">
 <link rel="icon" type="image/png" href="icon.png">
@@ -34,7 +34,7 @@ footer{padding:24px 0 32px;color:var(--muted);font-size:12px}.foot{display:flex;
 </div></header>
 <main id="top">
   <div class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-content">
-    <p class="eyebrow">Клиентский мод для Minecraft · Fabric</p>
+    <p class="eyebrow">Клиентский мод · Minecraft 1.21.11 · Fabric</p>
     <h1>OsuVisuals</h1>
     <p>Косметика, настраиваемый HUD и интерфейс для Minecraft. Устанавливается как обычный Fabric-мод.</p>
     <div class="actions"><a class="btn" href="https://github.com/osuvisuals/osuvisuals/releases">Открыть страницу релизов</a><a class="btn outline" href="#about">Подробнее</a></div>
@@ -72,6 +72,6 @@ footer{padding:24px 0 32px;color:var(--muted);font-size:12px}.foot{display:flex;
 <script>
 (function(){var shots=Array.prototype.slice.call(document.querySelectorAll('.shot img[data-full]'));if(!shots.length)return;var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),count=document.getElementById('lb-count'),current=0;function show(i){current=(i+shots.length)%shots.length;img.src=shots[current].getAttribute('data-full');img.alt=shots[current].alt;count.textContent=(current+1)+' / '+shots.length+' · '+shots[current].alt;lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}function hide(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');img.src='';document.body.style.overflow='';}shots.forEach(function(el,i){el.addEventListener('click',function(){show(i);});el.setAttribute('tabindex','0');el.setAttribute('role','button');el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);}});});document.getElementById('lb-close').addEventListener('click',hide);document.getElementById('lb-prev').addEventListener('click',function(){show(current-1);});document.getElementById('lb-next').addEventListener('click',function(){show(current+1);});lb.addEventListener('click',function(e){if(e.target===lb)hide();});document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1);});})();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b026662b17f4e5',t:'MTc5NzQ0OTkyMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b026662b17f4e5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b0732a6b241229',t:'MTc5NzQ1MzA2Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b0732a6b241229',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
