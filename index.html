@@ -19,6 +19,7 @@ header{position:sticky;top:0;z-index:10;border-bottom:1px solid #40505d;backgrou
 .hero{position:relative;isolation:isolate;min-height:420px;display:flex;align-items:center;border-bottom:1px solid var(--line);overflow:hidden}.hero-bg{position:absolute;z-index:-2;inset:0;background:url('bg.png') center 43%/cover no-repeat;opacity:.23}.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,var(--bg) 8%,#101319dc 52%,#10131970),linear-gradient(0deg,var(--bg),transparent 40%)}.hero-content{padding:70px 0;max-width:680px}.eyebrow{margin:0 0 14px;color:var(--accent);font-size:12px;letter-spacing:.04em}.hero h1{margin:0 0 13px;font-size:clamp(36px,5vw,56px);line-height:1.1;letter-spacing:-.035em;font-weight:650}.hero p{max-width:560px;margin:0;color:#c0c6d0;font-size:16px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
 section{padding:62px 0;border-bottom:1px solid var(--line)}.section-title{margin:0 0 8px;font-size:26px;line-height:1.25;letter-spacing:-.02em}.intro{max-width:650px;margin:0;color:var(--muted);font-size:14px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:25px}.feature{padding:19px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.feature h3{margin:0 0 6px;font-size:15px;font-weight:620}.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:23px}.shot{aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.shot img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:opacity .15s}.shot img:hover{opacity:.85}
+.compare{margin-top:24px}.compare-stage{--split:50%;position:relative;overflow:hidden;aspect-ratio:1920/1057;border:1px solid var(--line);border-radius:12px;background:#101319;isolation:isolate;box-shadow:0 18px 50px #0005;touch-action:pan-y}.compare-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}.compare-overlay{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.compare-divider{position:absolute;z-index:2;top:0;bottom:0;left:var(--split);width:2px;background:#f4f8ff;box-shadow:0 0 16px #0009;transform:translateX(-1px);pointer-events:none}.compare-knob{position:absolute;left:var(--split);top:50%;z-index:2;display:grid;place-items:center;width:42px;height:42px;border:2px solid #fff;border-radius:50%;background:#141a21eF;color:#fff;font-size:18px;line-height:1;box-shadow:0 5px 18px #0008;transform:translate(-50%,-50%);pointer-events:none}.compare-control{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.compare-stage:focus-within{outline:2px solid var(--accent);outline-offset:3px}.compare-label{position:absolute;top:14px;z-index:2;padding:6px 10px;border:1px solid #ffffff30;border-radius:999px;background:#0d1119c9;color:#f5f7fb;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;backdrop-filter:blur(8px)}.compare-label.before{left:14px}.compare-label.after{right:14px}.compare-hint{display:flex;justify-content:space-between;gap:12px;margin-top:11px;color:var(--muted);font-size:12px}.compare-hint strong{color:var(--text);font-weight:600}
 .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}.step{display:flex;gap:15px;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.step-no{color:var(--accent);font:12px ui-monospace,Consolas,monospace;padding-top:2px}.step h3{margin:0 0 5px;font-size:14px}.step p{margin:0;color:var(--muted);font-size:13px}.text-link{color:var(--accent);text-decoration:underline;text-decoration-color:#91dce566;text-underline-offset:3px}.release-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}.release-card{padding:17px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.release-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.release-card h3{margin:0;font-size:16px;font-weight:650}.release-meta{margin-top:4px;color:var(--muted);font-size:12px}.release-badge{flex:none;padding:2px 7px;border:1px solid #91dce555;border-radius:999px;color:var(--accent);font-size:10px}.release-card .btn{margin-top:14px}.release-notes{margin-top:12px;color:var(--muted);font-size:12px}.release-notes summary{cursor:pointer;color:var(--accent)}.release-note-body{max-height:220px;overflow:auto;overflow-wrap:anywhere;color:var(--muted);font-size:12px;line-height:1.6}.release-note-body p{margin:7px 0}.release-note-body h1,.release-note-body h2,.release-note-body h3,.release-note-body h4{margin:8px 0 5px;color:var(--text);line-height:1.35}.release-note-body h1{font-size:17px}.release-note-body h2{font-size:15px}.release-note-body h3,.release-note-body h4{font-size:13px}.release-note-body ul,.release-note-body ol{margin:6px 0;padding-left:20px}.release-note-body li{margin:3px 0}.release-note-body code{padding:1px 4px;border-radius:4px;background:#0e1117;color:#c8e7ed;font:11px ui-monospace,Consolas,monospace}.release-note-body a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.release-status{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);font-size:13px}.release-status a{color:var(--accent);text-decoration:underline}.license{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.license p{margin:0;color:var(--muted);font-size:13px}
 footer{padding:24px 0 32px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot-links{display:flex;gap:18px}.legal{margin-top:12px;color:#7c8593;font-size:11px}
 .lb{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:54px 65px;background:#080a0deF}.lb.open{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:5px}.lb button{position:absolute;width:40px;height:40px;border:1px solid #ffffff35;border-radius:7px;background:#ffffff12;color:white;font-size:20px;cursor:pointer}.lb button:hover{background:#ffffff25}.lb-close{top:14px;right:14px}.lb-prev{left:14px;top:50%;transform:translateY(-50%)}.lb-next{right:14px;top:50%;transform:translateY(-50%)}.lb-count{position:absolute;bottom:13px;color:#c5ccd6;font-size:12px}
@@ -31,26 +32,56 @@ footer{padding:24px 0 32px;color:var(--muted);font-size:12px}.foot{display:flex;
 <header>
   <div class="wrap head">
   <a class="brand" href="#top"><img src="icon.png" alt="">OsuVisuals</a>
-  <nav class="nav" aria-label="Навигация"><a href="#about">О моде</a>      <a href="#shots">Скриншоты</a><a href="#downloads">Скачать</a><a href="#install">Установка</a><a href="#license">Лицензия</a></nav>
+  <nav class="nav" aria-label="Навигация"><a href="#about">О моде</a><a href="#compare">Сравнение</a><a href="#combat">PvP-функции</a>      <a href="#shots">Скриншоты</a><a href="#downloads">Скачать</a><a href="#install">Установка</a><a href="#license">Лицензия</a></nav>
   <a class="btn" id="header-download" href="https://github.com/osuvisuals/osuvisuals/releases/download/v0.20.65/osuvisuals-0.20.65.jar">Скачать</a>
 </div></header>
 <main id="top">
   <div class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-content">
     <p class="eyebrow">Клиентский мод · Minecraft 1.21.11 · Fabric</p>
     <h1>OsuVisuals</h1>
-    <p>Косметика, настраиваемый HUD и интерфейс для Minecraft. Устанавливается как обычный Fabric-мод.</p>
-    <div class="actions"><a class="btn" id="hero-download" href="https://github.com/osuvisuals/osuvisuals/releases/download/v0.20.65/osuvisuals-0.20.65.jar">Скачать последнюю версию</a><a class="btn outline" href="#about">Подробнее</a></div>
+    <p>Больше, чем оформление: косметика, гибкий HUD и набор PvP-индикаторов — от Target HUD и комбо-счётчика до подсказок по кристаллам и полёту снарядов.</p>
+    <div class="actions"><a class="btn" id="hero-download" href="https://github.com/osuvisuals/osuvisuals/releases/download/v0.20.65/osuvisuals-0.20.65.jar">Скачать последнюю версию</a><a class="btn outline" href="#about">Посмотреть возможности</a></div>
   </div></div>
   <section id="about"><div class="wrap">
-    <h2 class="section-title">О моде</h2><p class="intro">OsuVisuals меняет оформление клиента и добавляет визуальные настройки. Мод не меняет ванильные игровые механики и не требует шейдерпаков.</p>
+    <h2 class="section-title">Визуалы и настройки под себя</h2><p class="intro">OsuVisuals объединяет оформление клиента, косметику и десятки переключаемых HUD-элементов. Выбирай нужные функции, меняй стиль и цвета, настраивай расположение виджетов — без шейдерпаков.</p>
     <div class="features">
-      <article class="feature"><h3>Интерфейс</h3><p>Альтернативное главное меню и единое оформление экранов клиента. Можно вернуться к стандартному меню.</p></article>
-      <article class="feature"><h3>Косметика</h3><p>Объёмные визуальные элементы персонажа, отображаемые в игровом мире.</p></article>
-      <article class="feature"><h3>HUD</h3><p>Настраиваемые игровые виджеты и системная информация. Элементы можно перемещать мышью.</p></article>
-      <article class="feature"><h3>Настройки</h3><p>Управление визуальными функциями клиента в одном месте.</p></article>
-      <article class="feature"><h3>Установка через Fabric</h3><p>Для запуска нужны Fabric Loader и Fabric API, совместимые с установленной игрой.</p></article>
-      <article class="feature"><h3>Без автоматизации</h3><p>Мод добавляет визуальные функции и интерфейс, не автоматизируя игровые действия.</p></article>
+      <article class="feature"><h3>Оформление клиента</h3><p>Обновлённое главное меню и интерфейс, настройки темы и визуальных эффектов. Возвращайся к стандартному меню, когда захочешь.</p></article>
+      <article class="feature"><h3>Косметика персонажа</h3><p>Плащи, крылья, нимбы, рога, следы и другие объёмные эффекты. Украшения видны в игровом мире и настраиваются по стилю.</p></article>
+      <article class="feature"><h3>Гибкий HUD</h3><p>Перемещай и настраивай виджеты: клавиши и CPS, координаты и информацию сессии, броню, предметы, кулдауны и другие данные.</p></article>
+      <article class="feature"><h3>Эффекты боя</h3><p>Настраиваемые частицы попаданий, цифры урона, звуки ударов, визуальная реакция на получение урона и эффекты устранения.</p></article>
+      <article class="feature"><h3>Настройка прицела и рук</h3><p>Выбирай вид прицела, настраивай его динамику и индикатор удара; меняй отображение рук, анимацию взмаха и модель меча.</p></article>
+      <article class="feature"><h3>Визуальная атмосфера</h3><p>Настраивай туман, освещение, цветокоррекцию, частицы мира, анимации блоков и другие эффекты сцены.</p></article>
     </div>
+  </div></section>
+  <section id="compare"><div class="wrap">
+    <h2 class="section-title">Сравни: без визуалов и с OsuVisuals</h2>
+    <p class="intro">Перетащи ползунок по изображению или используй стрелки на клавиатуре, чтобы увидеть разницу.</p>
+    <div class="compare">
+      <div class="compare-stage" id="compare-stage" style="--split:50%">
+        <img src="visuals.png" alt="Minecraft с визуальными эффектами OsuVisuals" width="1920" height="1057" loading="lazy">
+        <img class="compare-overlay" src="no_visuals.png" alt="Minecraft без визуальных эффектов OsuVisuals" width="1920" height="1057" loading="lazy">
+        <span class="compare-label before">Без визуалов</span>
+        <span class="compare-label after">С OsuVisuals</span>
+        <span class="compare-divider" aria-hidden="true"></span>
+        <span class="compare-knob" aria-hidden="true">↔</span>
+        <input class="compare-control" id="compare-control" type="range" min="0" max="100" value="50" aria-label="Сравнение изображения: без визуалов и с OsuVisuals" aria-valuetext="Поровну">
+      </div>
+      <div class="compare-hint"><span><strong>Без визуалов</strong></span><span>Двигай ползунок ↔</span><span><strong>С OsuVisuals</strong></span></div>
+    </div>
+  </div></section>
+  <section id="combat"><div class="wrap">
+    <h2 class="section-title">Инструменты для PvP</h2><p class="intro">Боевые HUD-элементы и визуальные подсказки помогают следить за ходом сражения. Включай только то, что нужно, и подбирай компактный или подробный вид.</p>
+    <div class="features">
+      <article class="feature"><h3>Target HUD и комбо</h3><p>Карточка цели с её состоянием и дистанцией, счётчик серии попаданий и таймер боя — чтобы важная информация оставалась на экране.</p></article>
+      <article class="feature"><h3>Дистанция и PvP Ring</h3><p>Reach HUD показывает расстояние до цели, а PvP Ring визуализирует радиус удара и доступность игроков с учётом дистанции и видимости.</p></article>
+      <article class="feature"><h3>Crystal Helper</h3><p>Метки на кристаллах, луч, радиус взрыва и предупреждение о близкой опасности — визуальная информация для ситуаций с эндер-кристаллами.</p></article>
+      <article class="feature"><h3>Траектории снарядов</h3><p>Предпросмотр полёта эндер-жемчуга, стрел, трезубца, зелий и других поддерживаемых снарядов.</p></article>
+      <article class="feature"><h3>Ресурсы и кулдауны</h3><p>Отслеживай тотемы, жемчуг, золотые яблоки и другие предметы, а также время перезарядки важных действий и предметов.</p></article>
+      <article class="feature"><h3>Обратная связь по попаданиям</h3><p>Комбинируй hit-маркеры, частицы и цифры урона, звуковые сигналы и настраиваемый прицел, чтобы лучше замечать события боя.</p></article>
+      <article class="feature"><h3>Клавиши и CPS</h3><p>Показывай на экране нажатия WASD, кнопок мыши и текущий CPS — полезно для игры, записи видео и стримов.</p></article>
+      <article class="feature"><h3>Броня и прочность</h3><p>Визуальная окраска надетой брони по её прочности и отслеживание состояния экипировки.</p></article>
+    </div>
+    <p class="intro" style="margin-top:18px">PvP-функции показывают игровые данные и визуальные подсказки. Перед использованием проверь правила конкретного сервера: допустимые модификации определяет администрация сервера.</p>
   </div></section>
   <section id="shots"><div class="wrap"><h2 class="section-title">Скриншоты</h2><p class="intro">Нажми на изображение, чтобы открыть его крупнее.</p>    <div class="shots">
       <figure class="shot"><img src="screenshots/menu.jpg" alt="Главное меню" data-full="screenshots/menu.jpg"><figcaption>Главное меню</figcaption></figure>
@@ -75,6 +106,20 @@ footer{padding:24px 0 32px;color:var(--muted);font-size:12px}.foot{display:flex;
 </main>
 <footer><div class="wrap"><div class="foot"><div>© 2026 OsuVisuals · xzyiz</div><nav class="foot-links" aria-label="Внешние ссылки"><a href="https://discord.gg/FM9qHxD9PD" target="_blank" rel="noopener">Discord</a><a href="https://t.me/osuvisuals" target="_blank" rel="noopener">Telegram</a><a href="https://github.com/osuvisuals/osuvisuals" target="_blank" rel="noopener">GitHub</a><a href="LICENSE.txt">Лицензия</a></nav></div><div class="legal">Minecraft is a trademark of Mojang Studios. OsuVisuals is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</div></div></footer>
 <div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Просмотр скриншота"><img id="lb-img" src="" alt=""><button class="lb-close" id="lb-close" aria-label="Закрыть">×</button><button class="lb-prev" id="lb-prev" aria-label="Предыдущий">‹</button><button class="lb-next" id="lb-next" aria-label="Следующий">›</button><div class="lb-count" id="lb-count"></div></div>
+<script>
+(function(){
+  var stage=document.getElementById('compare-stage');
+  var control=document.getElementById('compare-control');
+  if(!stage||!control)return;
+  function update(){
+    var value=Number(control.value);
+    stage.style.setProperty('--split',value+'%');
+    control.setAttribute('aria-valuetext',value===0?'Только без визуалов':value===100?'Только с OsuVisuals':value+' процентов с OsuVisuals');
+  }
+  control.addEventListener('input',update);
+  update();
+})();
+</script>
 <script>
 (function(){
   var API='https://api.github.com/repos/osuvisuals/osuvisuals/releases';
@@ -158,5 +203,6 @@ footer{padding:24px 0 32px;color:var(--muted);font-size:12px}.foot{display:flex;
 <script>
 (function(){var shots=Array.prototype.slice.call(document.querySelectorAll('.shot img[data-full]'));if(!shots.length)return;var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),count=document.getElementById('lb-count'),current=0;function show(i){current=(i+shots.length)%shots.length;img.src=shots[current].getAttribute('data-full');img.alt=shots[current].alt;count.textContent=(current+1)+' / '+shots.length+' · '+shots[current].alt;lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}function hide(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');img.src='';document.body.style.overflow='';}shots.forEach(function(el,i){el.addEventListener('click',function(){show(i);});el.setAttribute('tabindex','0');el.setAttribute('role','button');el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);}});});document.getElementById('lb-close').addEventListener('click',hide);document.getElementById('lb-prev').addEventListener('click',function(){show(current-1);});document.getElementById('lb-next').addEventListener('click',function(){show(current+1);});lb.addEventListener('click',function(e){if(e.target===lb)hide();});document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1);});})();
 </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6de6e61ed460264',t:'MTc5NzkzNTIxNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6de6e61ed460264',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
